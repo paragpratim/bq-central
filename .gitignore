@@ -50,8 +50,8 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-venv/
-env/
+.venv/
+.env/
 dataflow/target/
 
 # Ignore IntelliJ IDEA project files

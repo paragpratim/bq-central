@@ -37,6 +37,11 @@ run_dr_tests() {
     --source-table "$source_table"
     --destination-table "$destination_table"
   )
+  local -a copy=(
+    "$python" "$root/scripts/copy_job.py" "${common[@]}"
+    --source-table "$source_table"
+    --destination-table test_parquet_3
+  )
 
   echo "Load without a reservation (expected failure)"
   expect_reservation_failure "${load[@]}"
@@ -47,6 +52,19 @@ run_dr_tests() {
   expect_reservation_failure "${query[@]}"
   echo "Query with the $location reservation"
   "${query[@]}" --reservation "$reservation"
+
+  local copy_status=0
+  echo "COPY job without an explicit reservation"
+  if ! "${copy[@]}"; then
+    echo "COPY job without an explicit reservation failed." >&2
+    copy_status=1
+  fi
+  echo "COPY job with the $location reservation"
+  if ! "${copy[@]}" --reservation "$reservation"; then
+    echo "COPY job with an explicit reservation failed." >&2
+    copy_status=1
+  fi
+  return "$copy_status"
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
