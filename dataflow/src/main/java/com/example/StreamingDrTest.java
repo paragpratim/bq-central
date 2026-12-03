@@ -44,7 +44,7 @@ public final class StreamingDrTest {
                     .withFailedInsertRetryPolicy(InsertRetryPolicy.neverRetry());
             case FILE_LOADS -> write.withLoadJobProjectId(loadJobProjectId)
                     .withLoadJobReservation("projects/bq-central-56a6/locations/europe-west4/reservations/central-dr")
-                    .withNumFileShards(1)
+                    .withNumFileShards(2)
                     .withMaxFilesPerPartition(1) // Force one file per partition and COPY JOB execution
                     .withTriggeringFrequency(Duration.standardMinutes(1));
             default -> throw new IllegalArgumentException("Unsupported BigQuery write method: " + method);
