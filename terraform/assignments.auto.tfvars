@@ -19,3 +19,18 @@ bq_consumers = {
     ]
   }
 }
+
+# Regular datasets are not replicated or attached to the reservation.
+bq_non_dr_datasets = [
+  {
+    project_id = "gcp-data-management-e0e9"
+    dataset_id = "raw_data"
+    location   = "europe-west4"
+    service_accounts = [
+      {
+        email = "dataflow@dataflow-test-290e.iam.gserviceaccount.com"
+        role  = "roles/bigquery.dataEditor"
+      }
+    ]
+  }
+]

@@ -43,3 +43,17 @@ variable "bq_consumers" {
   }))
   default = {}
 }
+
+variable "bq_non_dr_datasets" {
+  description = "Datasets to create without managed DR or reservation attachment, and the service accounts granted access."
+  type = list(object({
+    project_id = string
+    dataset_id = string
+    location   = string
+    service_accounts = list(object({
+      email = string
+      role  = optional(string, "roles/bigquery.dataEditor")
+    }))
+  }))
+  default = []
+}

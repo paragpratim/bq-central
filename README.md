@@ -32,6 +32,13 @@ Configure the reservation, execution service accounts, and dataset lists in
 an `_dr` suffix if needed. Terraform, `bq`, `jq`, and credentials with the
 required cross-project permissions are required.
 
+Datasets listed under `bq_consumers` are created with managed DR and attached
+to the failover reservation. Use `bq_non_dr_datasets` for regular datasets:
+specify the dataset project, ID and location, then list the service accounts
+and dataset roles to grant. These datasets are not replicated or attached to a
+reservation. The shared `delete_dataset_contents_on_destroy` setting applies to
+both types of dataset.
+
 Use the [failover workflow](.github/workflows/bq-failover.yml) to promote a
 region. Verify the new primary and update job locations and reservation paths
 after failover. Hard failover can lose unreplicated data.
